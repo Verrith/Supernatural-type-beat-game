@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>The Roadhouse Journal - Saison 1 Style</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Reenie+Beanie&family=Special+Elite&display=swap');
+
+        :root {
+            --paper-color: #f4e4bc;
+            --ink-color: #2b2b2b;
+            --stain-color: rgba(139, 69, 19, 0.15);
+            --shadow-color: rgba(0, 0, 0, 0.8);
+        }
+
+        body {
+            background-color: #1a1510; /* Noir profond, comme la nuit */
+            background-image: 
+                radial-gradient(circle at 50% 50%, #2a2015 0%, #1a1510 70%),
+                url('https://www.transparenttextures.com/patterns/wood-pattern.png'); /* Texture bois */
+            color: var(--ink-color);
+            font-family: 'Special Elite', monospace;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            min-height: 100vh;
+            cursor: none; /* On cache le curseur par défaut */
+        }
+
+        /* Effet de la lampe torche */
+        #flashlight {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: radial-gradient(circle 150px at var(--x, 50%) var(--y, 50%), transparent 0%, var(--shadow-color) 100%);
+            z-index: 1000;
+            transition: background 0.1s;
+        }
+
+        /* Curseur personnalisé (lampe torche) */
+        #cursor-dot {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #fff;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1001;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 10px #fff;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--paper-color);
+            text-shadow: 2px 2px 4px #000;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Reenie Beanie', cursive;
+            font-size: 4rem;
+            margin: 0;
+            letter-spacing: 2px;
+            transform: rotate(-2deg);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            opacity: 0.8;
+        }
+
+        /* Navigation style "Carnet" */
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        nav a {
+            color: var(--paper-color);
+            text-decoration: none;
+            font-size: 1.5rem;
+            border-bottom: 2px solid var(--paper-color);
+            padding-bottom: 5px;
+            transition: all 0.3s;
+        }
+
+        nav a:hover {
+            color: #fff;
+            border-color: #fff;
+            text-shadow: 0 0 10px #fff;
+        }
+
+        /* Grille de dossiers style "Photos de preuves" */
+        .evidence-board {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 5;
+        }
+
+        .photo-card {
+            background: #fff;
+            padding: 15px 15px 50px 15px; /* Bordure blanche style Polaroid */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            transform: rotate(var(--rotation, 0deg));
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .photo-card:hover {
+            transform: scale(1.05) rotate(0deg);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+            z-index: 10;
+        }
+
+        /* Tache de café */
+        .coffee-stain {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, rgba(139, 69, 19, 0.4) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .photo-img {
+            width: 100%;
+            height: 200px;
+            background-color: #333;
+            background-image: url('https://www.transparenttextures.com/patterns/noise.png'); /* Grain */
+            filter: sepia(0.5) contrast(1.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .photo-img::after {
+            content: "PHOTO DE PREUVE #";
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            font-size: 0.7rem;
+            color: #fff;
+            opacity: 0.7;
+        }
+
+        .photo-caption {
+            font-family: 'Reenie Beanie', cursive;
+            font-size: 1.5rem;
+            color: #000;
+            text-align: center;
+            margin-top: 15px;
+            transform: rotate(-1deg);
+        }
+
+        .photo-note {
+            font-family: 'Special Elite', monospace;
+            font-size: 0.9rem;
+            color: #333;
+            margin-top: 10px;
+            line-height: 1.4;
+        }
+
+        /* Épingles */
+        .pin {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 15px;
+            height: 15px;
+            background: red;
+            border-radius: 50%;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+            z-index: 20;
+        }
+
+        /* Bouton "Chasse" */
+        .hunt-btn {
+            display: block;
+            margin: 50px auto;
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            background: transparent;
+            color: #fff;
+            border: 2px solid #fff;
+            font-family: 'Special Elite', monospace;
+            cursor: pointer;
+            position: relative;
+            z-index: 10;
+            transition: 0.3s;
+        }
+
+        .hunt-btn:hover {
+            background: #fff;
+            color: #000;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Effet Lampe Torche -->
+    <div id="flashlight"></div>
+    <div id="cursor-dot"></div>
+
+    <header>
+        <h1>The Roadhouse Journal</h1>
+        <div class="subtitle">Dossier #1 - 2005</div>
+        <nav>
+            <a href="#">Dossiers</a>
+            <a href="#">Preuves</a>
+            <a href="#">Musique</a>
+        </nav>
+    </header>
+
+    <div class="evidence-board">
+        <!-- Carte 1 -->
+        <div class="photo-card" style="--rotation: -2deg;">
+            <div class="pin"></div>
+            <div class="coffee-stain"></div>
+            <div class="photo-img">
+                [Image de monstre]
+            </div>
+            <div class="photo-caption">L'Hôtel de Chicago</div>
+            <div class="photo-note">
+                "Client disparu. Pas de traces de lutte. Le piano joue tout seul. <br>
+                - Dean"
+            </div>
+        </div>
+
+        <!-- Carte 2 -->
+        <div class="photo-card" style="--rotation: 3deg;">
+            <div class="pin"></div>
+            <div class="coffee-stain"></div>
+            <div class="photo-img">
+                [Photo de la Route 66]
+            </div>
+            <div class="photo-caption">Route 66 - Nuit</div>
+            <div class="photo-note">
+                "Esprit vengeur signalé. Utilise une chanson de blues. <br>
+                Attention aux runes effacées."
+            </div>
+        </div>
+
+        <!-- Carte 3 -->
+        <div class="photo-card" style="--rotation: -1deg;">
+            <div class="pin"></div>
+            <div class="coffee-stain"></div>
+            <div class="photo-img">
+                [Photo de l'Impala]
+            </div>
+            <div class="photo-caption">La Bête</div>
+            <div class="photo-note">
+                "Véhicule modifié. Résiste aux attaques surnaturelles. <br>
+                - Sam"
+            </div>
+        </div>
+    </div>
+
+    <button class="hunt-btn" onclick="startHunt()">GO HUNTING</button>
+
+    <script>
+        // Effet Lampe Torche
+        const flashlight = document.getElementById('flashlight');
+        const cursorDot = document.getElementById('cursor-dot');
+
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX;
+            const y = e.clientY;
+            
+            // Mise à jour de la position de la lampe
+            flashlight.style.setProperty('--x', x + 'px');
+            flashlight.style.setProperty('--y', y + 'px');
+            
+            // Mise à jour du curseur
+            cursorDot.style.left = x + 'px';
+            cursorDot.style.top = y + 'px';
+        });
+
+        // Fonction "Go Hunting"
+        function startHunt() {
+            alert("Moteur démarré... \nAllons chasser !");
+            // Ici, on pourrait ajouter un bruit de moteur
+        }
+    </script>
+
+</body>
+</html>
