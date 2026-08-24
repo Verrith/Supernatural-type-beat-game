@@ -1,1 +1,1 @@
-# Supernatural-type-beat-game
+# [Supernatural-type-beat-game](https://verrith.github.io/Supernatural-type-beat-game/)
